@@ -2,6 +2,7 @@
   "name": "mobx-router",
   "version": "1.0.0",
   "description": "A simple router for MobX",
+  "type": "module",
   "main": "dist/index.js",
   "types": "dist/types/index.d.ts",
   "files": [
@@ -37,7 +38,7 @@
   "dependencies": {
     "@types/react": "^19.0.12",
     "director": "1.2.8",
-    "query-string": "^6.13.1"
+    "query-string": "^10.0.0"
   },
   "peerDependencies": {
     "mobx": "^6.x",

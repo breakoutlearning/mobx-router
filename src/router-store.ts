@@ -6,8 +6,8 @@ import {
     runInAction,
     makeObservable,
 } from 'mobx';
-import { Route } from '.';
-import { RouteParams, QueryParams } from './route';
+import { Route } from './index.js';
+import { RouteParams, QueryParams } from './route.js';
 
 export type Store = {
     router: RouterStore<any>;

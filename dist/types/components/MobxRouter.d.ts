@@ -1,5 +1,5 @@
 import React from 'react';
-import { Store } from '../router-store';
+import { Store } from '../router-store.js';
 type Props = {
     store: Store;
 };

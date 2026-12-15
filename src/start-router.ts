@@ -1,19 +1,24 @@
-import { Router } from "director/build/director";
+import director from "director/build/director.js";
+import type { Router } from "director/build/director.js";
 
 import { autorun } from "mobx";
 
-import { viewsForDirector, DirectorConfig } from "./utils";
-import { RoutesConfig } from "./route";
-import { Store } from "./router-store";
+import { viewsForDirector, DirectorConfig } from "./utils.js";
+import { RoutesConfig } from "./route.js";
+import { Store } from "./router-store.js";
 
 export type { Router as DirectorRouter };
+
+// director is a UMD script that Node loads as CommonJS. Node can only find
+// its exports through the default import.
+const { Router: DirectorRouterClass } = director;
 
 const createDirectorRouter = <T extends Store>(
   views: RoutesConfig<T>,
   store: T,
   config: DirectorConfig = {}
 ) => {
-  const router = new Router({
+  const router = new DirectorRouterClass({
     ...viewsForDirector(views, store, config),
   });
 

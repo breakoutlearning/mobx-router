@@ -1,6 +1,6 @@
 import React from 'react';
-import { Route, RouteParams, QueryParams } from '../route';
-import { Store, RouterStore } from '../router-store';
+import { Route, RouteParams, QueryParams } from '../route.js';
+import { Store, RouterStore } from '../router-store.js';
 export declare const Link: (<S extends Store, P extends RouteParams, Q extends QueryParams>({ route, className, params, queryParams, refresh, style, children, title, router, }: React.PropsWithChildren<{
     route: Route<S, P, Q>;
     className?: string;

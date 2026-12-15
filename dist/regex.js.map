@@ -1,1 +1,1 @@
-{"version":3,"file":"regex.js","sourceRoot":"","sources":["../src/regex.ts"],"names":[],"mappings":";;;AAAA,oBAAoB;AACP,QAAA,UAAU,GAAG,kBAAkB,CAAC;AAChC,QAAA,aAAa,GAAG,iBAAiB,CAAC"}
+{"version":3,"file":"regex.js","sourceRoot":"","sources":["../src/regex.ts"],"names":[],"mappings":"AAAA,oBAAoB;AACpB,MAAM,CAAC,MAAM,UAAU,GAAG,kBAAkB,CAAC;AAC7C,MAAM,CAAC,MAAM,aAAa,GAAG,iBAAiB,CAAC"}

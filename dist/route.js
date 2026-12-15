@@ -1,16 +1,9 @@
-"use strict";
-var __importDefault = (this && this.__importDefault) || function (mod) {
-    return (mod && mod.__esModule) ? mod : { "default": mod };
-};
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.Route = void 0;
-var mobx_1 = require("mobx");
-var query_string_1 = __importDefault(require("query-string"));
-var regex_1 = require("./regex");
-var utils_1 = require("./utils");
-var Route = /** @class */ (function () {
-    function Route(_a) {
-        var path = _a.path, component = _a.component, onEnter = _a.onEnter, beforeExit = _a.beforeExit, onParamsChange = _a.onParamsChange, beforeEnter = _a.beforeEnter, onExit = _a.onExit, title = _a.title;
+import { toJS } from 'mobx';
+import queryString from 'query-string';
+import { paramRegex, optionalRegex } from './regex.js';
+import { getRegexMatches } from './utils.js';
+export class Route {
+    constructor({ path, component, onEnter, beforeExit, onParamsChange, beforeEnter, onExit, title, }) {
         //props
         Object.defineProperty(this, "path", {
             enumerable: true,
@@ -86,7 +79,7 @@ var Route = /** @class */ (function () {
         this.path =
             this.path.indexOf('?') === -1
                 ? this.path
-                : this.path.replace(regex_1.optionalRegex, '/?([^/]*)?$');
+                : this.path.replace(optionalRegex, '/?([^/]*)?$');
         this.rootPath = this.getRootPath();
         //bind
         this.getRootPath = this.getRootPath.bind(this);
@@ -97,70 +90,50 @@ var Route = /** @class */ (function () {
    Sets the root path for the current path, so it's easier to determine if the route entered/exited or just some params changed
    Example: for '/' the root path is '/', for '/profile/:username/:tab' the root path is '/profile'
    */
-    Object.defineProperty(Route.prototype, "getRootPath", {
-        enumerable: false,
-        configurable: true,
-        writable: true,
-        value: function () {
-            return "/".concat(this.path.split('/')[1]);
-        }
-    });
+    getRootPath() {
+        return `/${this.path.split('/')[1]}`;
+    }
     /*
    replaces url params placeholders with params from an object
    Example: if url is /book/:id/page/:pageId and object is {id:100, pageId:200} it will return /book/100/page/200
    */
-    Object.defineProperty(Route.prototype, "replaceUrlParams", {
-        enumerable: false,
-        configurable: true,
-        writable: true,
-        value: function (params, queryParams) {
-            if (queryParams === void 0) { queryParams = {}; }
-            var jsParams = params && (0, mobx_1.toJS)(params);
-            var jsQueryParams = (0, mobx_1.toJS)(queryParams);
-            var queryParamsString = query_string_1.default
-                .stringify(jsQueryParams)
-                .toString();
-            var hasQueryParams = queryParamsString !== '';
-            var newPath = this.originalPath;
-            (0, utils_1.getRegexMatches)(this.originalPath, regex_1.paramRegex, 
-            // eslint-disable-next-line
-            function (_a) {
-                var _fullMatch = _a[0], paramKey = _a[1], paramKeyWithoutColon = _a[2];
-                var value = jsParams
-                    ? jsParams[paramKeyWithoutColon]
-                    : undefined;
-                newPath =
-                    value !== undefined
-                        ? newPath.replace(paramKey, value.toString())
-                        : newPath.replace("/".concat(paramKey), '');
-            });
-            return "".concat(newPath).concat(hasQueryParams ? "?".concat(queryParamsString) : '').toString();
-        }
-    });
+    replaceUrlParams(params, queryParams = {}) {
+        const jsParams = params && toJS(params);
+        const jsQueryParams = toJS(queryParams);
+        const queryParamsString = queryString
+            .stringify(jsQueryParams)
+            .toString();
+        const hasQueryParams = queryParamsString !== '';
+        let newPath = this.originalPath;
+        getRegexMatches(this.originalPath, paramRegex, 
+        // eslint-disable-next-line
+        ([_fullMatch, paramKey, paramKeyWithoutColon]) => {
+            const value = jsParams
+                ? jsParams[paramKeyWithoutColon]
+                : undefined;
+            newPath =
+                value !== undefined
+                    ? newPath.replace(paramKey, value.toString())
+                    : newPath.replace(`/${paramKey}`, '');
+        });
+        return `${newPath}${hasQueryParams ? `?${queryParamsString}` : ''}`.toString();
+    }
     /*
    converts an array of params [123, 100] to an object
    Example: if the current this.path is /book/:id/page/:pageId it will return {id:123, pageId:100}
    */
-    Object.defineProperty(Route.prototype, "getParamsObject", {
-        enumerable: false,
-        configurable: true,
-        writable: true,
-        value: function (paramValues) {
-            var params = [];
-            (0, utils_1.getRegexMatches)(this.originalPath, regex_1.paramRegex, 
-            // eslint-disable-next-line
-            function (_a) {
-                var _fullMatch = _a[0], _paramKey = _a[1], paramKeyWithoutColon = _a[2];
-                params.push(paramKeyWithoutColon);
-            });
-            var result = paramValues.reduce(function (obj, paramValue, index) {
-                obj[params[index]] = paramValue;
-                return obj;
-            }, {});
-            return result;
-        }
-    });
-    return Route;
-}());
-exports.Route = Route;
+    getParamsObject(paramValues) {
+        const params = [];
+        getRegexMatches(this.originalPath, paramRegex, 
+        // eslint-disable-next-line
+        ([_fullMatch, _paramKey, paramKeyWithoutColon]) => {
+            params.push(paramKeyWithoutColon);
+        });
+        const result = paramValues.reduce((obj, paramValue, index) => {
+            obj[params[index]] = paramValue;
+            return obj;
+        }, {});
+        return result;
+    }
+}
 //# sourceMappingURL=route.js.map

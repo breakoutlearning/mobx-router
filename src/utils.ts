@@ -1,5 +1,5 @@
-import type { RoutesConfig, QueryParams, RouteParams } from "./route";
-import { Store } from "./router-store";
+import type { RoutesConfig, QueryParams, RouteParams } from "./route.js";
+import { Store } from "./router-store.js";
 import queryString from "query-string";
 
 export interface DirectorConfig {

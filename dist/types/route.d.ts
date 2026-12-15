@@ -1,4 +1,4 @@
-import { Store } from './router-store';
+import { Store } from './router-store.js';
 import { ReactNode } from 'react';
 export type RoutesConfig<T extends Store> = {
     [path: string]: Route<T, any, any>;

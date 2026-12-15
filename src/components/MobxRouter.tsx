@@ -1,7 +1,7 @@
 // eslint-disable-next-line
 import React from 'react';
 import { observer } from 'mobx-react-lite';
-import { Store } from '../router-store';
+import { Store } from '../router-store.js';
 
 type Props = { store: Store };
 

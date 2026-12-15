@@ -1,9 +1,9 @@
 import { toJS } from 'mobx';
 import queryString from 'query-string';
 
-import { paramRegex, optionalRegex } from './regex';
-import { getRegexMatches } from './utils';
-import { Store } from './router-store';
+import { paramRegex, optionalRegex } from './regex.js';
+import { getRegexMatches } from './utils.js';
+import { Store } from './router-store.js';
 import { ReactNode } from 'react';
 
 export type RoutesConfig<T extends Store> = {

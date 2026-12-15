@@ -1,40 +1,27 @@
-"use strict";
-var __assign = (this && this.__assign) || function () {
-    __assign = Object.assign || function(t) {
-        for (var s, i = 1, n = arguments.length; i < n; i++) {
-            s = arguments[i];
-            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
-                t[p] = s[p];
-        }
-        return t;
-    };
-    return __assign.apply(this, arguments);
-};
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.startRouter = void 0;
-var director_1 = require("director/build/director");
-var mobx_1 = require("mobx");
-var utils_1 = require("./utils");
-var createDirectorRouter = function (views, store, config) {
-    if (config === void 0) { config = {}; }
-    var router = new director_1.Router(__assign({}, (0, utils_1.viewsForDirector)(views, store, config)));
+import director from "director/build/director.js";
+import { autorun } from "mobx";
+import { viewsForDirector } from "./utils.js";
+// director is a UMD script that Node loads as CommonJS. Node can only find
+// its exports through the default import.
+const { Router: DirectorRouterClass } = director;
+const createDirectorRouter = (views, store, config = {}) => {
+    const router = new DirectorRouterClass(Object.assign({}, viewsForDirector(views, store, config)));
     router
         .configure(config)
         // set fallback to /#/ only when hash routing
         .init(config.html5history === false ? "/" : undefined);
     return router;
 };
-var startRouter = function (routes, store, config) {
-    if (config === void 0) { config = {}; }
+export const startRouter = (routes, store, config = {}) => {
     //create director configuration
-    var defaultDirectorConfig = {
+    const defaultDirectorConfig = {
         html5history: true,
     };
-    var directorConfig = Object.assign(defaultDirectorConfig, config);
-    var directorRouter = createDirectorRouter(routes, store, directorConfig);
+    const directorConfig = Object.assign(defaultDirectorConfig, config);
+    const directorRouter = createDirectorRouter(routes, store, directorConfig);
     //autorun and watch for path changes
-    (0, mobx_1.autorun)(function () {
-        var currentPath = store.router.currentPath;
+    autorun(() => {
+        const { currentPath } = store.router;
         if (currentPath) {
             if (directorConfig.html5history) {
                 if (currentPath !== window.location.pathname + window.location.search) {
@@ -42,14 +29,13 @@ var startRouter = function (routes, store, config) {
                 }
             }
             else {
-                var hash = "#".concat(currentPath);
+                const hash = `#${currentPath}`;
                 if (hash !== window.location.hash) {
-                    window.history.pushState(null, "", "/".concat(hash));
+                    window.history.pushState(null, "", `/${hash}`);
                 }
             }
         }
     });
     return directorRouter;
 };
-exports.startRouter = startRouter;
 //# sourceMappingURL=start-router.js.map

@@ -1,5 +1,5 @@
-import type { RoutesConfig } from "./route";
-import { Store } from "./router-store";
+import type { RoutesConfig } from "./route.js";
+import { Store } from "./router-store.js";
 export interface DirectorConfig {
     html5history?: boolean;
     notfound?(): void;

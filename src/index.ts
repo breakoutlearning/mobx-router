@@ -1,7 +1,7 @@
-export * from './route';
-export * from './router-store';
-export * from './start-router';
+export * from './route.js';
+export * from './router-store.js';
+export * from './start-router.js';
 
 //components
-export * from './components/MobxRouter';
-export * from './components/Link';
+export * from './components/MobxRouter.js';
+export * from './components/Link.js';

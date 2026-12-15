@@ -1,8 +1,8 @@
 // eslint-disable-next-line
 import React from 'react';
 import { observer } from 'mobx-react-lite';
-import { Route, RouteParams, QueryParams } from '../route';
-import { Store, RouterStore } from '../router-store';
+import { Route, RouteParams, QueryParams } from '../route.js';
+import { Store, RouterStore } from '../router-store.js';
 
 const LinkBase = <
     S extends Store,
